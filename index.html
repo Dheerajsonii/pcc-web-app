@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pankaj Coaching Center</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo h1 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: #10b981;
+        }
+
+        .nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .nav-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .nav-btn.active {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .nav-btn.logout {
+            color: #dc2626;
+        }
+
+        .nav-btn.logout:hover {
+            background: #fef2f2;
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 64px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #4338ca 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .content-header {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .content-header.notes {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .content-header.videos {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .content-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .content-header p {
+            opacity: 0.9;
+            font-size: 0.875rem;
+        }
+
+        .content-body {
+            padding: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .content-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .content-item:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .content-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-item h3 {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .content-item .subject {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .content-item .date {
+            color: #94a3b8;
+            font-size: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .content-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .content-btn.notes {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .content-btn.notes:hover {
+            background: #bbf7d0;
+        }
+
+        .content-btn.videos {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        .content-btn.videos:hover {
+            background: #fca5a5;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .stat-label {
+            color: #64748b;
+            margin-left: 1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .action-btn.primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: #1d4ed8;
+        }
+
+        .action-btn.secondary {
+            background: #64748b;
+            color: white;
+        }
+
+        .action-btn.secondary:hover {
+            background: #475569;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            padding: 1rem;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-actions .primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .modal-actions .primary:hover {
+            background: #1d4ed8;
+        }
+
+        .modal-actions .secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .modal-actions .secondary:hover {
+            background: #d1d5db;
+        }
+
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.error {
+            background: #fef2f2;
+            border-left: 4px solid #f87171;
+            color: #991b1b;
+        }
+
+        .alert.success {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            color: #15803d;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #64748b;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+            color: #64748b;
+        }
+
+        .login-container {
+            min-height: 80vh;
+            background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 16px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: #64748b;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .delete-btn:hover {
+            background: #fef2f2;
+        }
+
+        .content-detail {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .content-detail h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .content-detail .content-text {
+            line-height: 1.6;
+            color: #374151;
+            white-space: pre-wrap;
+        }
+
+        .video-player {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .connection-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .connection-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<link href="manifest.json" rel="manifest"/><meta content="#0b5ed7" name="theme-color"/><link href="icons/icon-192.png" rel="apple-touch-icon"/></head>
+<body>
+<div id="app">
+<!-- Header -->
+<header class="header">
+<div class="header-content">
+<div class="logo">
+<div>
+<h1>📚 Pankaj Coaching Center</h1>
+<p class="connection-indicator" id="connection-status">
+<span class="connection-dot"></span>
+                            Connected
+                        </p>
+</div>
+</div>
+<nav class="nav">
+<button class="nav-btn active" id="home-btn" onclick="showHome()">Home</button>
+<button class="nav-btn" id="admin-btn" onclick="showAdmin()">Admin</button>
+<button class="nav-btn logout hidden" id="logout-btn" onclick="logout()">Logout</button>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="main">
+<!-- Alert Messages -->
+<div class="alert error" id="error-msg">
+<p id="error-text"></p>
+</div>
+<div class="alert success" id="success-msg">
+<p id="success-text"></p>
+</div>
+<!-- Loading -->
+<div class="loading" id="loading">
+<div class="spinner"></div>
+<p>Loading content...</p>
+</div>
+<!-- Home View -->
+<div id="home-view">
+<div class="hero">
+<h1>Welcome to Pankaj Coaching Center</h1>
+<p>Access your study materials and video lectures anytime, anywhere</p>
+</div>
+<div class="content-grid">
+<!-- Notes Section -->
+<div class="content-card">
+<div class="content-header notes">
+<div>
+<h2>📄 Study Notes</h2>
+<p id="notes-count">0 notes available</p>
+</div>
+</div>
+<div class="content-body">
+<div id="notes-list">
+<div class="empty-state">
+<h3>📚 No notes yet</h3>
+<p>Study materials will appear here</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Videos Section -->
+<div class="content-card">
+<div class="content-header videos">
+<div>
+<h2>🎥 Video Lectures</h2>
+<p id="videos-count">0 videos available</p>
+</div>
+</div>
+<div class="content-body">
+<div id="videos-list">
+<div class="empty-state">
+<h3>🎬 No videos yet</h3>
+<p>Video lectures will appear here</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Admin View -->
+<div class="hidden" id="admin-view">
+<div class="hero">
+<h1>Admin Dashboard</h1>
+<p>Manage your coaching center content</p>
+</div>
+<!-- Stats -->
+<div class="admin-grid">
+<div class="stat-card">
+<div class="stat-number" id="admin-notes-count">0</div>
+<div class="stat-label">Study Notes</div>
+</div>
+<div class="stat-card">
+<div class="stat-number" id="admin-videos-count">0</div>
+<div class="stat-label">Video Lectures</div>
+</div>
+<div class="stat-card">
+<div class="stat-number" id="admin-total-count">0</div>
+<div class="stat-label">Total Content</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="action-buttons">
+<button class="action-btn primary" onclick="showAddModal()">+ Add Content</button>
+<button class="action-btn secondary" onclick="loadData()">🔄 Refresh</button>
+</div>
+<!-- Content Management -->
+<div class="content-grid">
+<!-- Notes Management -->
+<div class="content-card">
+<div class="content-header notes">
+<div>
+<h2>📄 Manage Notes</h2>
+<p id="admin-notes-subtitle">0 notes</p>
+</div>
+</div>
+<div class="content-body">
+<div id="admin-notes-list">
+<div class="empty-state">
+<p>No notes to manage</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Videos Management -->
+<div class="content-card">
+<div class="content-header videos">
+<div>
+<h2>🎥 Manage Videos</h2>
+<p id="admin-videos-subtitle">0 videos</p>
+</div>
+</div>
+<div class="content-body">
+<div id="admin-videos-list">
+<div class="empty-state">
+<p>No videos to manage</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Login View -->
+<div class="hidden" id="login-view">
+<div class="login-container">
+<div class="login-card">
+<div class="login-header">
+<h2>🔐 Admin Access</h2>
+<p>Enter your password to manage content</p>
+</div>
+<div class="form-group">
+<label class="form-label">Admin Password</label>
+<input class="form-input" id="admin-password" onkeypress="handleLoginKeypress(event)" placeholder="Enter admin password" type="password"/>
+</div>
+<button class="action-btn primary" onclick="adminLogin()" style="width: 100%;">
+                            🚀 Login as Admin
+                        </button>
+<p style="text-align: center; margin-top: 1rem; font-size: 0.875rem; color: #64748b;">
+                            Demo password: <strong>admin123</strong>
+</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Add Content Modal -->
+<div class="modal" id="add-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>📝 Add New Content</h3>
+</div>
+<div class="form-group">
+<label class="form-label">Content Type</label>
+<select class="form-select" id="content-type" onchange="toggleContentFields()">
+<option value="note">📄 Study Note</option>
+<option value="video">🎥 Video Lecture</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">Title *</label>
+<input class="form-input" id="content-title" placeholder="Enter content title" required="" type="text"/>
+</div>
+<div class="form-group">
+<label class="form-label">Subject *</label>
+<input class="form-input" id="content-subject" placeholder="e.g., Mathematics, Physics, Chemistry" required="" type="text"/>
+</div>
+<div class="form-group" id="note-content-group">
+<label class="form-label">Content</label>
+<textarea class="form-textarea" id="content-content" placeholder="Enter detailed note content..."></textarea>
+</div>
+<div class="form-group hidden" id="video-url-group">
+<label class="form-label">Video URL *</label>
+<input class="form-input" id="content-url" placeholder="https://youtube.com/watch?v=... or https://youtu.be/..." type="url"/>
+</div>
+<div class="form-group hidden" id="video-duration-group">
+<label class="form-label">Duration</label>
+<input class="form-input" id="content-duration" placeholder="e.g., 45 min, 1 hour 30 min" type="text"/>
+</div>
+<div class="modal-actions">
+<button class="primary" onclick="addContent()">✅ Add Content</button>
+<button class="secondary" onclick="hideAddModal()">❌ Cancel</button>
+</div>
+</div>
+</div>
+<!-- View Content Modal -->
+<div class="modal" id="view-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="view-title">Content</h3>
+</div>
+<div id="view-content">
+<!-- Content will be loaded here -->
+</div>
+<div class="modal-actions">
+<button class="secondary" onclick="hideViewModal()">✖️ Close</button>
+</div>
+</div>
+</div>
+</div>
+<script></script><script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("✅ Service Worker registered"))
+    .catch(error => console.error("❌ Service Worker registration failed:", error));
+}
+</script>  <script src="app.js"></script>
+</body></html>
